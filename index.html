@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para La Niña De Mis Ojos ❤️</title>
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #1b2a4a, #2a5298, #3b5998, #1e3c72);
+      background-size: 400% 400%;
+      animation: warmBlueGradient 14s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes warmBlueGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    header h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 3.8rem;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Filas intercaladas */
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      margin-bottom: 110px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .row:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    /* Bloque de texto con efecto cristal */
+    .text-block {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      z-index: 10; /* Asegura que el texto esté por encima de posibles sombras */
+    }
+
+    .text-block p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      font-weight: 300;
+      color: #f4f7fc;
+    }
+
+    /* ===================== CARRUSEL DE POLAROIDS ===================== */
+
+    .carousel-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 400px;
+      margin: 0 auto;
+    }
+
+    .polaroid {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      background: #ffffff;
+      padding: 16px 16px 24px 16px;
+      /* Se fija el ancho exacto para evitar que se aplasten en resoluciones intermedias */
+      width: 340px; 
+      border-radius: 3px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+                  opacity 0.5s ease,
+                  box-shadow 0.4s ease;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      background-color: #e2e8f0;
+      border-radius: 2px;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 1.7rem;
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Posiciones dentro de la pila de fotos (ESCRITORIO) */
+    /* Se ajustó la apertura para que sea simétrica y no pise el texto */
+    .polaroid.pos-center {
+      transform: translateX(-50%) rotate(-3deg) scale(1);
+      z-index: 3;
+      opacity: 1;
+    }
+
+    .polaroid.pos-left {
+      transform: translateX(-85%) rotate(-9deg) scale(0.85);
+      z-index: 2;
+      opacity: 0.85;
+    }
+
+    .polaroid.pos-right {
+      transform: translateX(-15%) rotate(9deg) scale(0.85);
+      z-index: 2;
+      opacity: 0.85;
+    }
+
+    .polaroid.pos-hidden {
+      transform: translateX(-50%) scale(0.7);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .polaroid.pos-center:hover {
+      transform: translateX(-50%) rotate(0deg) scale(1.04);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Flechas de navegación */
+    .carousel-arrow {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 1.6rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .carousel-arrow:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .carousel-arrow.prev { left: -20px; }
+    .carousel-arrow.next { right: -20px; }
+
+    /* Puntos indicadores */
+    .carousel-dots {
+      position: absolute;
+      bottom: -30px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+
+    /* Adaptación a dispositivos móviles (MÓVIL) */
+    @media (max-width: 768px) {
+     .carousel-wrapper{
+        width: 100%;
+     }
+      .row, .row:nth-child(even) {
+        flex-direction: column !important;
+        gap: 40px;
+        margin-bottom: 90px;
+      }
+
+      header h1 {
+        font-size: 2.8rem;
+      }
+
+      .text-block {
+        padding: 25px;
+        width: 100%;
+      }
+
+      /* Ajuste estricto del escenario y polaroid para pantallas pequeñas */
+      .carousel-stage {
+        height: 340px;
+        max-width: 280px; 
+      }
+
+      .polaroid {
+        width: 280px; /* Ancho fijo menor para que no se aplaste */
+      }
+
+      .polaroid img {
+        height: 250px;
+      }
+
+      /* En móvil se agrupan un poco más para no salirse de la pantalla */
+      .polaroid.pos-left {
+        transform: translateX(-70%) rotate(-6deg) scale(0.85);
+      }
+
+      .polaroid.pos-right {
+        transform: translateX(-30%) rotate(6deg) scale(0.85);
+      }
+
+      .polaroid.pos-center {
+        transform: translateX(-50%) rotate(-2deg) scale(1);
+      }
+
+      .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
+        top: 40%;
+      }
+
+      .carousel-arrow.prev { left: -10px; }
+      .carousel-arrow.next { right: -10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Para La Niña De Mis Ojos ❤️</h1>
+    </header>
+
+    <!-- BLOQUE 1 -->
+    <div class="row">
+      <div class="text-block">
+        <p>Desde el primer día que te vi, nunca imaginé que te volverías una persona tan importante en mi vida, pero en ese mismo instante, al verte, mi corazón tuvo un latido que me hizo querer conocerte, y fue así como me atreví a hablarte.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel" data-carousel-id="carrusel1"></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2 -->
+    <div class="row">
+      <div class="text-block">
+        <p>Desde ese instante empezamos una historia muy bonita. Desde la primera salida me di cuenta de lo mucho que me gusta escucharte hablar, con esa pasión con la que cuentas todo lo que quieres y todo lo que has logrado. Con esa determinación de querer cumplir tus metas.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel" data-carousel-id="carrusel2"></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 3 -->
+    <div class="row">
+      <div class="text-block">
+        <p>Eso hizo que en mí se encendiera esa chispa y, día a día, mientras más te conocía, más sabía que era contigo con quien mi corazón quería estar. Entendí que quería cuidarte, quererte, hacer feliz a la mujer que eres y a la niña que llevas en tu interior, y demostrarles que no tienen nada que temer, porque al frente suyo tienen a un hombre que las cuida y que siempre busca lo mejor para las dos.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel" data-carousel-id="carrusel3"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="text-block">
+        <p>Desde la primera salida, desde la primera aventura juntos, cada momento que comparto contigo quisiera que no se acabara, porque no existe nada más bonito en esta vida que conocer lugares bonitos al lado de la mujer más hermosa, ver tu sonrisa y verte feliz. Siempre será mi mejor recompensa.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel" data-carousel-id="carrusel4"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="text-block">
+        <p>Me enamoré de ti antes de tocarte, antes de besarte. Me enamoré de ti desde el día que conocí tu alma, que conocí tu corazón, en el momento en el que mi corazón latía con fuerza cuando escuchaba tu nombre. Me enamoré de la mujer increíble que eres.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel" data-carousel-id="carrusel5"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="text-block">
+        <p>Nunca dudes del amor que tengo hacia ti, un amor que no se apaga; al contrario, día a día crece más. Día a día busco mejorar para poder ser un buen hombre para ti. Curar tus heridas, hacerte sentir que ya nunca más estás sola, que cuando sientas que el mundo se te viene encima, mires a tu lado y sepas que siempre estaré yo ahí, apoyándote, cuidándote, queriéndote y sintiéndome orgulloso de quien eres.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel" data-carousel-id="carrusel6"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="text-block">
+        <p>Dios me bendijo con una maravillosa mujer y la cuidaré como debe ser hasta el final de mis días. Mi niña hermosa, soy el hombre más afortunado por tener al frente mío a una mujer tan increíble como tú.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel" data-carousel-id="carrusel7"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const carouselData = {
+      carrusel1: [
+        { src: "./images/imagen1.jpeg", caption: "Nuestro comienzo" },
+        { src: "./images/imagen2.jpeg", caption: "Ese día" },
+        { src: "./images/imagen3.jpeg", caption: "Primera vez" }
+      ],
+      carrusel2: [
+        { src: "./images/imagen4.jpeg", caption: "Momentos mágicos" },
+        { src: "./images/imagen5.jpeg", caption: "Ese viaje" }
+      ],
+      carrusel3: [
+        { src: "./images/imagen6.jpeg", caption: "" },
+        { src: "./images/imagen7.jpeg", caption: "Nuestro futuro" },
+      ],
+      carrusel4: [
+        { src: "./images/imagen8.jpeg", caption: "Nuestro comienzo" },
+        { src: "./images/imagen9.jpeg", caption: "Ese día" },
+        { src: "./images/imagen10.jpeg", caption: "Primera vez" }
+      ],
+      carrusel5: [
+        { src: "./images/imagen11.jpeg", caption: "" },
+        { src: "./images/imagen12.jpeg", caption: "Nuestro futuro" },
+      ],
+      carrusel6: [
+        { src: "./images/imagen13.jpeg", caption: "" },
+        { src: "./images/imagen14.jpeg", caption: "Nuestro futuro" },
+      ],
+      carrusel7: [
+        { src: "./images/imagen15.jpeg", caption: "Nuestro comienzo" },
+        { src: "./images/imagen16.jpeg", caption: "Ese día" },
+        { src: "./images/imagen17.jpeg", caption: "Primera vez" }
+      ],
+    };
+
+    const carouselState = {};
+
+    function renderCarousel(carouselEl, id) {
+      const photos = carouselData[id];
+      if (!photos || photos.length === 0) return;
+
+      if (carouselState[id] === undefined) carouselState[id] = 0;
+      const current = carouselState[id];
+      const n = photos.length;
+
+      carouselEl.innerHTML = "";
+
+      const stage = document.createElement("div");
+      stage.className = "carousel-stage";
+
+      photos.forEach((photo, i) => {
+        let offset = i - current;
+        if (offset > n / 2) offset -= n;
+        if (offset < -n / 2) offset += n;
+
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        if (offset === 0) card.classList.add("pos-center");
+        else if (offset === -1 || (n === 2 && offset === 1)) card.classList.add("pos-left");
+        else if (offset === 1) card.classList.add("pos-right");
+        else card.classList.add("pos-hidden");
+
+        card.innerHTML = `
+          <img src="${photo.src}" alt="${photo.caption}">
+          <div class="polaroid-caption">${photo.caption}</div>
+        `;
+
+        card.addEventListener("click", () => {
+          if (offset !== 0) {
+            carouselState[id] = i;
+            renderCarousel(carouselEl, id);
+          }
+        });
+
+        stage.appendChild(card);
+      });
+
+      carouselEl.appendChild(stage);
+
+      if (n > 1) {
+        const prevBtn = document.createElement("button");
+        prevBtn.className = "carousel-arrow prev";
+        prevBtn.setAttribute("aria-label", "Foto anterior");
+        prevBtn.innerHTML = "&#8249;";
+        prevBtn.addEventListener("click", () => {
+          carouselState[id] = (current - 1 + n) % n;
+          renderCarousel(carouselEl, id);
+        });
+
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "carousel-arrow next";
+        nextBtn.setAttribute("aria-label", "Foto siguiente");
+        nextBtn.innerHTML = "&#8250;";
+        nextBtn.addEventListener("click", () => {
+          carouselState[id] = (current + 1) % n;
+          renderCarousel(carouselEl, id);
+        });
+
+        carouselEl.appendChild(prevBtn);
+        carouselEl.appendChild(nextBtn);
+
+        const dots = document.createElement("div");
+        dots.className = "carousel-dots";
+        photos.forEach((_, i) => {
+          const dot = document.createElement("div");
+          dot.className = "carousel-dot" + (i === current ? " active" : "");
+          dot.addEventListener("click", () => {
+            carouselState[id] = i;
+            renderCarousel(carouselEl, id);
+          });
+          dots.appendChild(dot);
+        });
+        carouselEl.appendChild(dots);
+      }
+    }
+
+    document.querySelectorAll("[data-carousel-id]").forEach((el) => {
+      const id = el.getAttribute("data-carousel-id");
+      renderCarousel(el, id);
+    });
+
+    const rows = document.querySelectorAll(".row");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    rows.forEach((row) => observer.observe(row));
+  </script>
+
+</body>
+</html>
